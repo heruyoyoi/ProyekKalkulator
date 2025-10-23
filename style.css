@@ -1,0 +1,283 @@
+/* Reset Dasar dan Font */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Wadah Kalkulator Utama */
+.calculator-container {
+    width: 100%;
+    max-width: 420px; /* Sedikit lebih lebar untuk 5 kolom */
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Area Tampilan */
+.display {
+    background-color: #222;
+    color: #fff;
+    padding: 24px;
+    text-align: right;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative; /* Ditambahkan untuk posisi tombol toggle */
+}
+
+/* BARU: Tombol Toggle DEG/RAD */
+.deg-rad-toggle {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #444;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+.deg-rad-toggle:active {
+    background: #666;
+}
+
+.display-expression {
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: #aaa;
+    height: 30px;
+    overflow: hidden;
+}
+
+.display-result {
+    font-size: 3rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+/* Area Tombol (Keypad) */
+.keypad {
+    display: grid;
+    /* PERUBAHAN UTAMA: 5 Kolom */
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background-color: #ddd;
+}
+
+.key {
+    --webkit-tap-highlight-color: transparent;
+    font-size: 1.3rem; /* Sedikit lebih kecil agar muat */
+    padding: 20px 0; /* Padding vertikal, 0 horizontal (biarkan grid) */
+    text-align: center;
+    border: none;
+    background-color: #fafafa;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.key:active {
+    background-color: #ccc;
+}
+
+/* Warna Tombol Khusus */
+.key.function {
+    background-color: #f0f0f0;
+    color: #555;
+}
+
+/* BARU: Tombol Ilmiah */
+.key.scientific {
+    background-color: #f0f0f0;
+    color: #0d47a1; /* Warna biru untuk fungsi ilmiah */
+    font-weight: 500;
+}
+
+.key.operator {
+    background-color: #f0f0f0;
+    color: #ff6f00;
+    font-size: 1.8rem;
+}
+
+/* PENYESUAIAN LAYOUT untuk 5 Kolom */
+
+.key.equals {
+    background-color: #ff6f00;
+    color: #fff;
+    /* span 2 kolom di akhir */
+    grid-column: 4 / 6;
+    grid-row: 6 / 7;
+}
+
+/* Sesuaikan tombol baris terakhir */
+.key[data-key="00"] {
+    grid-column: 1 / 2;
+    grid-row: 6 / 7;
+}
+.key[data-key="0"] {
+    grid-column: 2 / 3;
+    grid-row: 6 / 7;
+}
+.key[data-key="."] {
+    grid-column: 3 / 4;
+    grid-row: 6 / 7;
+}
+
+/* Pindahkan tombol E (Notasi Ilmiah) */
+.key[data-key="E"] {
+    grid-column: 5 / 6;
+    grid-row: 5 / 6;
+}
+/* ======================================= */
+/* === TAMBAHAN UNTUK APLIKASI MULTI-VIEW === */
+/* ======================================= */
+
+/* Navigasi Utama */
+#main-nav {
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    background-color: #333;
+    border-radius: 8px 8px 0 0;
+}
+
+.nav-button {
+    flex-grow: 1;
+    padding: 12px 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #aaa;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nav-button:hover {
+    background-color: #444;
+}
+
+.nav-button.active {
+    color: #fff;
+    background-color: #ff6f00; /* Warna oranye (sama dengan tombol =) */
+}
+
+/* Wadah Utama Aplikasi */
+.app-container {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    position: relative;
+    min-height: 600px; /* Samakan tinggi */
+}
+
+/* Logika Sembunyikan/Tampilkan View */
+.view {
+    display: none; /* Sembunyikan semua view by default */
+    padding: 10px;
+}
+
+.view.active {
+    display: block; /* Tampilkan HANYA view yang aktif */
+}
+
+/* Menyesuaikan Kalkulator Ilmiah (yang sudah ada) */
+#scientific-view {
+    padding: 0; /* Hapus padding agar kalkulator pas */
+}
+#scientific-view .calculator-container {
+    /* Reset style agar pas di dalam view */
+    box-shadow: none;
+    border-radius: 0;
+    max-width: 100%;
+}
+
+
+/* Styling untuk Modul Baru (Konverter & Finansial) */
+.module-container {
+    padding: 15px;
+    color: #333;
+}
+
+.module-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ff6f00;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-group label {
+    flex-basis: 150px;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-group span {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #555;
+    padding: 0 10px;
+}
+
+.module-container button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: #ff6f00;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.result-group {
+    margin-top: 20px;
+    text-align: center;
+    background: #f4f4f4;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.result-group h4 {
+    font-weight: 400;
+    color: #555;
+}
+
+.result-group h3 {
+    font-size: 2rem;
+    color: #0d47a1;
+}

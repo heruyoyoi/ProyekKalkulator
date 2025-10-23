@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Ilmiah</title>
+    <link rel="stylesheet" href="style.css">
+    <link 
+href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" 
+rel="stylesheet">
+</head>
+<body>
+        <div class="display">
+            <button class="deg-rad-toggle" id="degRadToggle">DEG</button>
+            
+            <div class="display-expression" 
+id="display-expression">0</div>
+            <div class="display-result" id="display-result"></div>
+        </div>
+
+        <div class="keypad" id="keypad">
+            <button class="key scientific" data-key="sin">sin</button>
+            <button class="key scientific" data-key="cos">cos</button>
+            <button class="key scientific" data-key="tan">tan</button>
+            <button class="key scientific" data-key="log">log</button>
+            <button class="key function" data-key="C">C</button>
+            
+            <button class="key scientific" data-key="sqrt">√</button>
+            <button class="key scientific" data-key="^">xʸ</button>
+            <button class="key scientific" data-key="(">(</button>
+            <button class="key scientific" data-key=")">)</button>
+            <button class="key function" data-key="DEL">DEL</button>
+
+            <button class="key number" data-key="7">7</button>
+            <button class="key number" data-key="8">8</button>
+            <button class="key number" data-key="9">9</button>
+            <button class="key function" data-key="%">%</button>
+            <button class="key operator" data-key="/">÷</button>
+
+            <button class="key number" data-key="4">4</button>
+            <button class="key number" data-key="5">5</button>
+            <button class="key number" data-key="6">6</button>
+            <button class="key operator" data-key="*">×</button>
+            <button class="key operator" data-key="-">-</button>
+
+            <button class="key number" data-key="1">1</button>
+            <button class="key number" data-key="2">2</button>
+            <button class="key number" data-key="3">3</button>
+            <button class="key operator" data-key="+">+</button>
+            <button class="key scientific" data-key="E">E</button> <button 
+class="key number" data-key="00">00</button>
+            <button class="key number" data-key="0">0</button>
+            <button class="key number" data-key=".">.</button>
+            <button class="key equals" data-key="=">=</button> </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
